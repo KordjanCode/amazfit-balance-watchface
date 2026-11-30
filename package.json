@@ -1,0 +1,17 @@
+{
+  "name": "balance-watchface",
+  "version": "1.0.0",
+  "description": "Hybrydowa tarcza dla Amazfit Balance (Zepp OS)",
+  "scripts": {
+    "assets": "python3 tools/generate_assets.py",
+    "build": "zeus build",
+    "preview": "zeus preview"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "@zeppos/zeus-cli": "^1.10.3"
+  },
+  "private": true
+}
