@@ -1,41 +1,80 @@
-# Ember Hybrid – tarcza dla Amazfit Balance
+# Ember Hybrid – a watchface for Amazfit Balance
 
-Hybrydowa tarcza Zepp OS (480×480): ażurowe wskazówki, czas cyfrowy z datą,
-pogoda, kalorie i bateria. Czerń AMOLED z pomarańczowym akcentem, osobny
-oszczędny widok dla ekranu zawsze włączonego (AOD).
+A hybrid analog/digital Zepp OS watchface for the Amazfit Balance (480×480).
+Black AMOLED background with a single orange accent.
 
-![podgląd](preview.png)
+| Normal | Always-on display |
+| :---: | :---: |
+| ![Watchface preview](preview.png) | ![Always-on preview](preview_aod.png) |
 
-## Instalacja na zegarku
+## Features
 
-1. W aplikacji Zepp włącz tryb deweloperski: **Profil → Ustawienia → O aplikacji**,
-   stuknij 7 razy w logo Zepp.
-2. W tym folderze zaloguj się kontem Zepp i wygeneruj kod QR:
+- Classic faceted hands with sharp lance tips
+- Second hand that sweeps smoothly, like an automatic movement
+- Arabic numerals at 12, 3, 6 and 9
+- Digital time, weekday and date
+- Current weather icon and temperature
+- Calories burned, with a progress ring towards the daily goal
+- Battery level, with a progress ring
+- A separate low-power layout for the always-on display (about 4% lit pixels)
+
+Weekday abbreviations are in Polish (PON, WT, ŚR, CZW, PT, SOB, NDZ). To change
+them, edit the `names` list in `tools/generate_assets.py` and regenerate.
+
+> The previews above are composed from the same images and positions the
+> watchface code uses. The watchface has not been verified in the Zepp OS
+> simulator.
+
+## Install on the watch
+
+Requires Node.js. Install the dependencies first:
+
+```bash
+npm install
+```
+
+1. In the Zepp app, enable Developer Mode: **Profile → Settings → About**, then
+   tap the Zepp logo 7 times.
+2. Log in with your Zepp account and generate a QR code:
 
    ```bash
    npx zeus login
    npx zeus preview
    ```
 
-3. W aplikacji Zepp: **Profil → Amazfit Balance → Tryb deweloperski → Skanuj**
-   i zeskanuj kod QR z terminala. Tarcza zainstaluje się na zegarku.
+3. In the Zepp app, open **Profile → Amazfit Balance → Developer Mode → Scan**
+   and scan the QR code from the terminal. The watchface installs on the watch.
 
-## Zmiany w wyglądzie
+## Customise
 
-Wszystkie grafiki i pozycje elementów generuje jeden skrypt:
+Every image and every element position comes from a single script (requires
+Python 3 and Pillow):
 
 ```bash
 python3 tools/generate_assets.py
 ```
 
-Kolory, rozmiary i układ ustawia się na górze `tools/generate_assets.py`.
-Skrypt zapisuje grafiki do `assets/balance/images`, pozycje do
-`watchface/layout.js` oraz podgląd do `preview.png` i `preview_aod.png`.
-Po zmianach: `npx zeus build` (paczka trafia do `dist/`).
+Colours, sizes and layout are set at the top of `tools/generate_assets.py`.
+The script writes the images to `assets/balance/images`, the positions to
+`watchface/layout.js`, and the previews to `preview.png` and `preview_aod.png`.
+Then rebuild with `npx zeus build`; the package lands in `dist/`.
 
-## Struktura
+The second hand is redrawn 20 times per second while the watchface is visible.
+To trade smoothness for battery life, change `SWEEP_INTERVAL_MS` at the top of
+`watchface/index.js`.
 
-- `app.json` – konfiguracja i identyfikatory urządzenia Balance
-- `watchface/index.js` – widżety tarczy
-- `watchface/layout.js` – pozycje (plik generowany)
-- `tools/fonts` – czcionka Barlow Semi Condensed (licencja SIL OFL, patrz `OFL.txt`)
+## Project structure
+
+- `app.json` – app configuration and the Balance device identifiers
+- `watchface/index.js` – the watchface widgets
+- `watchface/layout.js` – element positions (generated, do not edit by hand)
+- `tools/generate_assets.py` – image, layout and preview generator
+- `tools/fonts` – the Barlow Semi Condensed font
+
+## Licence
+
+The code and generated images are released under the [MIT License](LICENSE).
+
+The Barlow Semi Condensed font in `tools/fonts` is © The Barlow Project Authors
+and licensed under the SIL Open Font License 1.1; see
+[`tools/fonts/OFL.txt`](tools/fonts/OFL.txt).
